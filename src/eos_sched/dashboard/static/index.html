@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EOS Mission Control · Hybrid SFO–NRBO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Command Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">EOS MISSION CONTROL</div>
+          <div class="brand-sub">Hybrid Sailfish–Newton-Raphson Constellation Scheduler</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="mission" type="button">Mission Control</button>
+        <button class="tab" data-tab="compare" type="button">Compare Algorithms</button>
+        <button class="tab" data-tab="evidence" type="button">STEP 0 Evidence</button>
+      </nav>
+
+      <div class="topbar-status">
+        <span class="pill" id="pill-offline">OFFLINE READY</span>
+        <span class="pill pill-accent" id="pill-results">No Benchmark Loaded</span>
+        <span class="mono clock" id="mission-clock">T+00:00:00</span>
+      </div>
+    </header>
+
+    <!-- MAIN TAB: Mission Control -->
+    <main id="tab-mission" class="tab-panel active">
+      <div class="mission-grid">
+        <!-- Left Control Sidebar -->
+        <aside class="panel sidebar-left">
+          <div class="section">
+            <div class="section-title">Scenario</div>
+            <select id="scenario-select" aria-label="Select Scenario"></select>
+            <div class="meta-grid" id="scenario-meta">
+              <div class="meta-item"><span>Satellites</span><strong id="meta-sats">—</strong></div>
+              <div class="meta-item"><span>Tasks</span><strong id="meta-tasks">—</strong></div>
+              <div class="meta-item"><span>Windows</span><strong id="meta-wins">—</strong></div>
+              <div class="meta-item"><span>Conflict</span><strong id="meta-conf">—</strong></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Optimizer</div>
+            <select id="algo-select" aria-label="Select Algorithm"></select>
+            <div class="control-row">
+              <label for="input-fe">FE Budget</label>
+              <input id="input-fe" type="number" min="1" max="10000" step="100" value="1000" />
+            </div>
+            <div class="control-row">
+              <label for="input-seed">Seed</label>
+              <input id="input-seed" type="number" min="0" max="9999" value="0" />
+            </div>
+            <div class="btn-group">
+              <button id="btn-run" class="btn btn-primary" type="button">Run Optimization</button>
+              <button id="btn-reset" class="btn btn-ghost" type="button">Reset</button>
+            </div>
+            <button id="btn-load-best" class="btn btn-subtle btn-full" type="button" disabled>Load Precomputed Best</button>
+            <div class="btn-row">
+              <button id="btn-quick-greedy" class="btn btn-subtle" type="button">Run Greedy</button>
+              <button id="btn-quick-hybrid" class="btn btn-subtle" type="button">Run SFO-NRBO</button>
+            </div>
+            <div id="run-status" class="status-line">Ready.</div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Display &amp; Filters</div>
+            <div class="control-row">
+              <label for="prio-filter">Min Priority</label>
+              <select id="prio-filter">
+                <option value="0">All Targets</option>
+                <option value="5">Priority &ge; 5</option>
+                <option value="7">Priority &ge; 7</option>
+                <option value="9">Critical &ge; 9</option>
+              </select>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="chk-orbits" checked />
+              <span>Show Orbital Tracks</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="chk-rotate" />
+              <span>Auto-Rotate Globe</span>
+            </label>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Export Schedule</div>
+            <div class="btn-row">
+              <button id="btn-export-csv" class="btn btn-subtle" type="button" disabled>Export CSV</button>
+              <button id="btn-export-json" class="btn btn-subtle" type="button" disabled>Export JSON</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center 3D Earth Globe -->
+        <section class="globe-stage">
+          <canvas id="globe-canvas"></canvas>
+          <div class="globe-overlay-top">
+            <div class="legend">
+              <span><i class="dot dot-waiting"></i>Waiting</span>
+              <span><i class="dot dot-scheduled"></i>Scheduled</span>
+              <span><i class="dot dot-capturing"></i>Capturing</span>
+              <span><i class="dot dot-completed"></i>Completed</span>
+            </div>
+            <div class="globe-actions">
+              <button id="btn-focus-vn" class="btn-mini" type="button" title="Focus SE Asia / Vietnam">SE Asia</button>
+              <button id="btn-zoom-in" class="btn-mini" type="button" title="Zoom in">+</button>
+              <button id="btn-zoom-out" class="btn-mini" type="button" title="Zoom out">−</button>
+            </div>
+          </div>
+
+          <div id="globe-tooltip" class="tooltip hidden"></div>
+
+          <!-- Playback HUD -->
+          <div class="playback-bar">
+            <button id="btn-play" class="btn-play" type="button" aria-label="Play or pause simulation">&#9654;</button>
+            <input id="time-scrubber" type="range" min="0" max="43200" step="10" value="0" aria-label="Mission timeline" />
+            <select id="speed-select" aria-label="Simulation speed">
+              <option value="30">30×</option>
+              <option value="120" selected>120×</option>
+              <option value="300">300×</option>
+              <option value="900">900×</option>
+            </select>
+            <span class="mono time-readout" id="time-readout">00:00 / 12:00</span>
+          </div>
+        </section>
+
+        <!-- Right KPI & Telemetry Sidebar -->
+        <aside class="panel sidebar-right">
+          <div class="section">
+            <div class="section-title">Schedule KPIs</div>
+            <div class="kpi-grid">
+              <div class="kpi-card highlight">
+                <div class="kpi-label">Total Profit</div>
+                <div class="kpi-val mono" id="kpi-profit">—</div>
+                <div class="kpi-sub" id="kpi-delta">vs Greedy: —</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Completion Rate</div>
+                <div class="kpi-val mono" id="kpi-tcr">—</div>
+                <div class="kpi-sub" id="kpi-count">0 / 0 tasks</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Balance Degree</div>
+                <div class="kpi-val mono" id="kpi-bd">—</div>
+                <div class="kpi-sub">EOS-Bench BD</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Runtime</div>
+                <div class="kpi-val mono" id="kpi-rt">—</div>
+                <div class="kpi-sub" id="kpi-fe">FE: —</div>
+              </div>
+            </div>
+            <div class="feas-badge" id="feas-badge">Schedule pending</div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Convergence (Live Runs)</div>
+            <canvas id="conv-canvas" width="320" height="165"></canvas>
+            <div id="conv-legend" class="conv-legend"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Selected Entity</div>
+            <div id="inspector" class="inspector-box">
+              Click a target on the globe or a task bar on the Gantt chart to inspect details and link views.
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Session Runs Comparison</div>
+            <div class="mini-table-wrap">
+              <table class="mini-table" id="session-runs-table">
+                <thead>
+                  <tr><th>Algorithm</th><th>Profit</th><th>Tasks</th><th>Time</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Gantt Chart Dock -->
+      <section class="panel gantt-dock">
+        <div class="gantt-header">
+          <div class="section-title">Constellation Schedule Gantt Timeline <span class="muted">(click a task bar to zoom globe)</span></div>
+          <div class="gantt-stats mono" id="gantt-summary">No schedule active</div>
+        </div>
+        <div class="gantt-scroll" id="gantt-scroll">
+          <canvas id="gantt-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: Benchmark Comparison -->
+    <main id="tab-compare" class="tab-panel">
+      <div class="content-container">
+        <div class="panel pad">
+          <div class="panel-head-row">
+            <div>
+              <h2>Benchmark Summary Across Scenarios</h2>
+              <p class="muted" id="bench-subtitle">Precomputed multi-seed fair evaluation under identical FE budgets.</p>
+            </div>
+            <div class="gate-pill" id="overall-decision-pill">—</div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="bench-summary-table">
+              <thead>
+                <tr>
+                  <th>Instance</th><th>Scale</th><th>Split</th><th>Algorithm</th>
+                  <th>Seeds</th><th>Median TP</th><th>IQR</th><th>Mean ± Std</th>
+                  <th>Best TP</th><th>TCR</th><th>BD</th><th>Med Time (s)</th><th>Feasible</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel pad">
+            <h3>Hybrid Gain vs Best Single Component (STEP 0 §5.3)</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="gain-ab-table">
+                <thead>
+                  <tr><th>Instance</th><th>SFO</th><th>NRBO</th><th>Best Single</th><th>SFO-NRBO</th><th>Gain (%)</th><th>RT Ratio</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel pad">
+            <h3>Cross-Instance Pairwise Wilcoxon + Holm</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="pairwise-table">
+                <thead>
+                  <tr><th>Comparator</th><th>W/T/L</th><th>Med Gain (%)</th><th>p (raw)</th><th>p (Holm)</th><th>A12</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: STEP 0 Evidence & Figures -->
+    <main id="tab-evidence" class="tab-panel">
+      <div class="content-container">
+        <div class="panel pad">
+          <h2>STEP 0 Decision Gates (G0–G7)</h2>
+          <div class="gates-grid" id="gates-grid"></div>
+        </div>
+        <div class="figures-grid" id="figures-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="world_land.js"></script>
+  <script src="globe.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
