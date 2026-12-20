@@ -182,7 +182,7 @@ def generate_step0_figures(results_dir: str | Path) -> List[Path]:
     if op_csv.exists():
         odf = pd.read_csv(op_csv)
         odf = odf[odf["algorithm"].isin(["sfo_nrbo", "sfo_rand_ctrl", "sfo", "nrbo"])].copy()
-        odf = odf[odf["operator"] != "init"].copy()
+        odf = odf[(odf["operator"] != "init") & (odf["total_evaluations"] > 0)].copy()
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.2))
         odf["tag"] = odf["algorithm"] + " / " + odf["operator"]
         odf = odf.sort_values("gain_per_eval", ascending=True)

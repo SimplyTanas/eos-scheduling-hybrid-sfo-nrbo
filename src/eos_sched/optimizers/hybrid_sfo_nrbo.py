@@ -10,7 +10,7 @@ Implements the STEP 0 Section 5.2 comparison suite under an identical ``max_fe``
 from __future__ import annotations
 
 import math
-from typing import Callable, List, Tuple
+from typing import Callable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -92,6 +92,9 @@ def _run_hybrid_core(
     use_nrsr: bool = True,
     use_tao: bool = True,
     rand_ctrl_sigma: float = 0.12,
+    nrsr_step_clip: Optional[float] = None,
+    rk_convex_blend: bool = False,
+    init_seeds: Optional[Sequence[np.ndarray]] = None,
 ) -> OptimizationResult:
     rng = np.random.default_rng(seed)
     tracker = EvalBudgetTracker(objective_fn, max_fe=max_fe, lb=lb, ub=ub, dim=dim)
@@ -112,10 +115,13 @@ def _run_hybrid_core(
         "use_nrsr": use_nrsr,
         "use_tao": use_tao,
         "rand_ctrl_sigma": rand_ctrl_sigma,
+        "nrsr_step_clip": nrsr_step_clip,
+        "rk_convex_blend": rk_convex_blend,
+        "n_init_seeds": len(init_seeds) if init_seeds else 0,
     }
 
     try:
-        state = init_sfo_state(rng, tracker, n_sailfish=n_sailfish, n_sardines=n_sardines)
+        state = init_sfo_state(rng, tracker, n_sailfish=n_sailfish, n_sardines=n_sardines, init_seeds=init_seeds)
         stagnation = 0
         last_best = tracker.best_j
         iters_since_refine = 0
@@ -190,6 +196,8 @@ def _run_hybrid_core(
                                 use_nrsr=use_nrsr,
                                 use_tao=use_tao,
                                 pop_mean=pop_mean,
+                                nrsr_step_clip=nrsr_step_clip,
+                                rk_convex_blend=rk_convex_blend,
                             )
                         else:
                             # AB-R matched random elite perturbation control

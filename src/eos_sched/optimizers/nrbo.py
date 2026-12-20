@@ -8,7 +8,7 @@ with safe-division guards to guarantee zero NaN/Inf.
 from __future__ import annotations
 
 import math
-from typing import Callable, Tuple
+from typing import Callable, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -29,8 +29,13 @@ def newton_raphson_search_rule(
     rho: np.ndarray,
     rng: np.random.Generator,
     flag: int = 1,
+    step_clip: Optional[float] = None,
 ) -> np.ndarray:
-    """Exact SearchRule.m from Sowmya et al. (2024) with numerical safety guard."""
+    """Exact SearchRule.m from Sowmya et al. (2024) with numerical safety guard.
+
+    When ``step_clip`` is provided (Random-Key bounded adaptation), clips each NRSR step
+    to ``[-step_clip, +step_clip]`` to prevent saturation to unit-cube boundaries.
+    """
     dim = pos.size
     del_x = rng.random(dim) * np.abs(best_pos - pos)
 
@@ -39,6 +44,8 @@ def newton_raphson_search_rule(
         (best_pos - worst_pos) * del_x,
         2.0 * (best_pos + worst_pos - 2.0 * pos),
     )
+    if step_clip is not None:
+        nrsr0 = np.clip(nrsr0, -step_clip, step_clip)
 
     if flag == 1:
         xa = pos - nrsr0 + rho
@@ -51,10 +58,13 @@ def newton_raphson_search_rule(
     m = float(np.mean(xa + pos))
     yp = r1 * (m + r1 * del_x)
     yq = r2 * (m - r2 * del_x)
-    return float(rng.standard_normal()) * _safe_divide(
+    step = float(rng.standard_normal()) * _safe_divide(
         (yp - yq) * del_x,
         2.0 * (yp + yq - 2.0 * pos),
     )
+    if step_clip is not None:
+        step = np.clip(step, -step_clip, step_clip)
+    return step
 
 
 def nrbo_candidate_move(
@@ -68,6 +78,8 @@ def nrbo_candidate_move(
     use_nrsr: bool = True,
     use_tao: bool = True,
     pop_mean: np.ndarray | None = None,
+    nrsr_step_clip: Optional[float] = None,
+    rk_convex_blend: bool = False,
 ) -> Tuple[np.ndarray, str]:
     """Generate one NRBO trial position for agent ``pop[idx]``.
 
@@ -90,13 +102,21 @@ def nrbo_candidate_move(
     rho = float(rng.random()) * (best_pos - x_i) + float(rng.random()) * (pop[a1_idx] - pop[a2_idx])
 
     if use_nrsr:
-        nrsr = newton_raphson_search_rule(best_pos, worst_pos, x_i, rho, rng=rng, flag=1)
+        nrsr = newton_raphson_search_rule(
+            best_pos, worst_pos, x_i, rho, rng=rng, flag=1, step_clip=nrsr_step_clip
+        )
         x1 = x_i - nrsr + rho
         x2 = best_pos - nrsr + rho
         x3 = x_i - delta * (x2 - x1)
-        a1 = rng.random(dim)
-        a2 = rng.random(dim)
-        x_update = a1 * (a1 * x1 + (1.0 - a2) * x2) + (1.0 - a2) * x3
+        if rk_convex_blend:
+            # Convex combination preserves [0, 1] Random-Key relative ordering without upper-bound drift
+            w = rng.random((3, dim))
+            w /= np.sum(w, axis=0, keepdims=True)
+            x_update = w[0] * x1 + w[1] * x2 + w[2] * x3
+        else:
+            a1 = rng.random(dim)
+            a2 = rng.random(dim)
+            x_update = a1 * (a1 * x1 + (1.0 - a2) * x2) + (1.0 - a2) * x3
     else:
         # TAO-only ablation mode (skips NRSR)
         x_update = x_i + rho
@@ -130,6 +150,9 @@ def run_nrbo(
     tao_df: float = 0.6,
     use_nrsr: bool = True,
     use_tao: bool = True,
+    nrsr_step_clip: Optional[float] = None,
+    rk_convex_blend: bool = False,
+    init_seeds: Optional[Sequence[np.ndarray]] = None,
 ) -> OptimizationResult:
     """Standalone NRBO minimizing ``objective_fn`` within exact ``max_fe``."""
     rng = np.random.default_rng(seed)
@@ -140,10 +163,16 @@ def run_nrbo(
         "tao_df": tao_df,
         "use_nrsr": use_nrsr,
         "use_tao": use_tao,
+        "nrsr_step_clip": nrsr_step_clip,
+        "rk_convex_blend": rk_convex_blend,
+        "n_init_seeds": len(init_seeds) if init_seeds else 0,
     }
 
     try:
         pop = rng.uniform(tracker.lb, tracker.ub, size=(pop_n, dim))
+        if init_seeds:
+            for k, vec in enumerate(init_seeds[:pop_n]):
+                pop[k] = tracker.clip(np.asarray(vec, dtype=np.float64))
         fit = np.full(pop_n, math.inf, dtype=np.float64)
         for i in range(pop_n):
             fit[i], pop[i] = tracker.evaluate(pop[i], op_name="init")
@@ -171,6 +200,8 @@ def run_nrbo(
                     use_nrsr=use_nrsr,
                     use_tao=use_tao,
                     pop_mean=pop_mean,
+                    nrsr_step_clip=nrsr_step_clip,
+                    rk_convex_blend=rk_convex_blend,
                 )
                 tracker.record_invocation(tag)
                 new_fit, xc = tracker.evaluate(cand, op_name=tag)

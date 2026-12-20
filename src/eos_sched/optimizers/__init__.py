@@ -10,7 +10,7 @@ from ..decoder import GreedyDecoder
 from ..models import Scenario
 from .base import BudgetExhausted, EvalBudgetTracker, OptimizationResult, OperatorStats
 from .ga import run_ga
-from .greedy import run_greedy
+from .greedy import build_greedy_keys, run_greedy
 from .hybrid_sfo_nrbo import (
     run_sfo_nrbo,
     run_sfo_nrbo_nonrsr,
@@ -72,6 +72,15 @@ def run_algorithm_on_scenario(
     if fn is None:
         raise ValueError(f"Unknown algorithm '{algorithm}'. Valid: {list(ALGORITHM_LABELS.keys())}")
 
+    # Fair shared heuristic seeding option (identical seed vectors for ALL algorithms when enabled)
+    use_heuristic_init = bool(params.pop("use_heuristic_init", False))
+    init_seeds = None
+    if use_heuristic_init:
+        init_seeds = [
+            build_greedy_keys(scenario, strat)
+            for strat in ("priority", "density", "earliest", "scarcity")
+        ]
+
     return fn(
         objective_fn=dec.evaluate_objective,
         dim=scenario.n_tasks,
@@ -79,6 +88,7 @@ def run_algorithm_on_scenario(
         seed=seed,
         lb=0.0,
         ub=1.0,
+        init_seeds=init_seeds,
         **params,
     )
 

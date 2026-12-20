@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Callable, Dict, Optional
+from typing import Callable, Dict, Optional, Sequence
 
 import numpy as np
 
@@ -23,6 +23,7 @@ def run_ga(
     tournament_k: int = 3,
     n_elite: int = 2,
     blx_alpha: float = 0.3,
+    init_seeds: Optional[Sequence[np.ndarray]] = None,
 ) -> OptimizationResult:
     """Real-coded Random-Key GA minimizing ``objective_fn`` within exact ``max_fe``."""
     rng = np.random.default_rng(seed)
@@ -41,10 +42,14 @@ def run_ga(
         "tournament_k": tk,
         "n_elite": elite_n,
         "blx_alpha": blx_alpha,
+        "n_init_seeds": len(init_seeds) if init_seeds else 0,
     }
 
     try:
         pop = rng.uniform(lb, ub, size=(pop_n, dim))
+        if init_seeds:
+            for k, vec in enumerate(init_seeds[:pop_n]):
+                pop[k] = np.clip(np.asarray(vec, dtype=np.float64), lb, ub)
         fit = np.full(pop_n, np.inf, dtype=np.float64)
         for i in range(pop_n):
             fit[i], pop[i] = tracker.evaluate(pop[i], op_name="init")

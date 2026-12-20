@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
-from typing import Callable, Tuple
+from typing import Callable, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -32,18 +32,27 @@ def init_sfo_state(
     tracker: EvalBudgetTracker,
     n_sailfish: int,
     n_sardines: int,
+    init_seeds: Optional[Sequence[np.ndarray]] = None,
 ) -> SFOState:
-    """Initialize sailfish & sardine populations uniformly in [lb, ub]^D."""
+    """Initialize sailfish & sardine populations uniformly in [lb, ub]^D (plus optional shared seeds)."""
     dim = tracker.dim
     n_sf = max(2, int(n_sailfish))
     n_s = max(2, int(n_sardines))
 
     sf_pos = rng.uniform(tracker.lb, tracker.ub, size=(n_sf, dim))
+    s_pos = rng.uniform(tracker.lb, tracker.ub, size=(n_s, dim))
+    if init_seeds:
+        for k, vec in enumerate(init_seeds[: n_sf + n_s]):
+            v = tracker.clip(np.asarray(vec, dtype=np.float64))
+            if k < n_sf:
+                sf_pos[k] = v
+            else:
+                s_pos[k - n_sf] = v
+
     sf_fit = np.full(n_sf, math.inf, dtype=np.float64)
     for i in range(n_sf):
         sf_fit[i], sf_pos[i] = tracker.evaluate(sf_pos[i], op_name="init")
 
-    s_pos = rng.uniform(tracker.lb, tracker.ub, size=(n_s, dim))
     s_fit = np.full(n_s, math.inf, dtype=np.float64)
     for j in range(n_s):
         s_fit[j], s_pos[j] = tracker.evaluate(s_pos[j], op_name="init")
@@ -216,6 +225,7 @@ def run_sfo(
     ap_decay_mode: str = "scaled",
     ap_scale_to_bounds: bool = True,
     min_sardines: int = 4,
+    init_seeds: Optional[Sequence[np.ndarray]] = None,
 ) -> OptimizationResult:
     """Standalone Sailfish Optimizer (SFO) minimizing ``objective_fn`` within exact ``max_fe``."""
     rng = np.random.default_rng(seed)
@@ -229,10 +239,11 @@ def run_sfo(
         "ap_decay_mode": ap_decay_mode,
         "ap_scale_to_bounds": ap_scale_to_bounds,
         "min_sardines": min_sardines,
+        "n_init_seeds": len(init_seeds) if init_seeds else 0,
     }
 
     try:
-        state = init_sfo_state(rng, tracker, n_sailfish=n_sailfish, n_sardines=n_sardines)
+        state = init_sfo_state(rng, tracker, n_sailfish=n_sailfish, n_sardines=n_sardines, init_seeds=init_seeds)
         while tracker.remaining > 0:
             step_sfo_iteration(
                 state=state,
