@@ -1,6 +1,6 @@
 {
-  "protocol_version": "CONFIRM_v1",
-  "description": "Locked 30-seed confirmation protocol on the 6 held-out test instances (disjoint seeds 100..129, equal FE budget).",
+  "protocol_version": "CONFIRM_v2",
+  "description": "Locked 30-seed confirmation protocol on the 6 sealed held-out test instances (disjoint seeds 100..129, equal 1500 FE budget, shared fair heuristic seeding across all stochastic methods, Random-Key bounded NRSR).",
   "scenarios_dir": "data/scenarios",
   "instance_ids": [
     "test_small_01",
@@ -32,17 +32,22 @@
       "pop_size": 30,
       "crossover_rate": 0.85,
       "mutation_sigma": 0.12,
-      "blx_alpha": 0.2
+      "blx_alpha": 0.2,
+      "use_heuristic_init": true
     },
     "sfo": {
       "n_sailfish": 8,
       "n_sardines": 22,
       "attack_a": 4.0,
-      "ap_scale_to_bounds": true
+      "ap_scale_to_bounds": true,
+      "use_heuristic_init": true
     },
     "nrbo": {
       "pop_size": 20,
-      "tao_df": 0.4
+      "tao_df": 0.4,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
     },
     "sfo_nrbo": {
       "n_sailfish": 6,
@@ -51,7 +56,10 @@
       "nrbo_interval": 2,
       "nrbo_steps": 3,
       "stagnation_limit": 1,
-      "tao_df": 0.6
+      "tao_df": 0.6,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
     },
     "sfo_rand_ctrl": {
       "n_sailfish": 6,
@@ -60,7 +68,8 @@
       "nrbo_interval": 2,
       "nrbo_steps": 3,
       "stagnation_limit": 1,
-      "rand_ctrl_sigma": 0.12
+      "rand_ctrl_sigma": 0.12,
+      "use_heuristic_init": true
     },
     "sfo_nrbo_notao": {
       "n_sailfish": 6,
@@ -68,7 +77,10 @@
       "elite_size": 4,
       "nrbo_interval": 2,
       "nrbo_steps": 3,
-      "stagnation_limit": 1
+      "stagnation_limit": 1,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
     },
     "sfo_nrbo_nonrsr": {
       "n_sailfish": 6,
@@ -76,7 +88,10 @@
       "elite_size": 4,
       "nrbo_interval": 2,
       "nrbo_steps": 3,
-      "stagnation_limit": 1
+      "stagnation_limit": 1,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
     }
   }
 }

@@ -1,0 +1,137 @@
+{
+  "protocol_version": "CONFIRM_v2",
+  "protocol_file": "protocol_confirm.json",
+  "timestamp_utc": "2026-12-20T10:08:56.235917Z",
+  "code_commit": "3638f7b",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "numpy": "2.2.6",
+    "scipy": "1.17.1"
+  },
+  "instance_ids": [
+    "test_small_01",
+    "test_small_02",
+    "test_medium_01",
+    "test_medium_02",
+    "test_large_01",
+    "test_large_02"
+  ],
+  "algorithms": [
+    "greedy",
+    "ga",
+    "sfo",
+    "nrbo",
+    "sfo_nrbo",
+    "sfo_rand_ctrl",
+    "sfo_nrbo_notao",
+    "sfo_nrbo_nonrsr"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "max_fe": 1500,
+  "hyperparams": {
+    "ga": {
+      "pop_size": 30,
+      "crossover_rate": 0.85,
+      "mutation_sigma": 0.12,
+      "blx_alpha": 0.2,
+      "use_heuristic_init": true
+    },
+    "sfo": {
+      "n_sailfish": 8,
+      "n_sardines": 22,
+      "attack_a": 4.0,
+      "ap_scale_to_bounds": true,
+      "use_heuristic_init": true
+    },
+    "nrbo": {
+      "pop_size": 20,
+      "tao_df": 0.4,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
+    },
+    "sfo_nrbo": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "tao_df": 0.6,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
+    },
+    "sfo_rand_ctrl": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "rand_ctrl_sigma": 0.12,
+      "use_heuristic_init": true
+    },
+    "sfo_nrbo_notao": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
+    },
+    "sfo_nrbo_nonrsr": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "nrsr_step_clip": 0.15,
+      "rk_convex_blend": true,
+      "use_heuristic_init": true
+    }
+  },
+  "total_runs": 1266,
+  "errors": 0,
+  "infeasible_runs": 0,
+  "wall_time_s": 900.476,
+  "workers": 8
+}
