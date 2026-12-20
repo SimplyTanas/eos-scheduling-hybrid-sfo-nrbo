@@ -1,0 +1,155 @@
+{
+  "schema": "eos_sched_v1",
+  "scenario_id": "toy_manual_5tasks",
+  "split": "toy",
+  "scale": "toy",
+  "epoch_iso": "2026-12-20T00:00:00Z",
+  "horizon_s": 180.0,
+  "default_transition_s": 10.0,
+  "metadata": {
+    "description": "Hand-verifiable 2-sat 5-task scenario for exact brute-force verification."
+  },
+  "satellites": [
+    {
+      "id": "SAT-01",
+      "name": "SAT-01",
+      "maneuverability_type": "agile",
+      "slew_rate_deg_per_s": 2.0,
+      "stabilization_time_s": 5.0,
+      "max_off_nadir_deg": 35.0,
+      "swath_km": 40.0,
+      "color": "#38bdf8",
+      "orbit": null
+    },
+    {
+      "id": "SAT-02",
+      "name": "SAT-02",
+      "maneuverability_type": "agile",
+      "slew_rate_deg_per_s": 2.0,
+      "stabilization_time_s": 5.0,
+      "max_off_nadir_deg": 35.0,
+      "swath_km": 40.0,
+      "color": "#a78bfa",
+      "orbit": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "HoChiMinh",
+      "lat_deg": 10.82,
+      "lon_deg": 106.63,
+      "priority": 5.0,
+      "duration_s": 60.0,
+      "category": "urban"
+    },
+    {
+      "id": "T2",
+      "name": "Hanoi",
+      "lat_deg": 21.03,
+      "lon_deg": 105.85,
+      "priority": 9.0,
+      "duration_s": 60.0,
+      "category": "urban"
+    },
+    {
+      "id": "T3",
+      "name": "DaNang",
+      "lat_deg": 16.05,
+      "lon_deg": 108.2,
+      "priority": 6.0,
+      "duration_s": 60.0,
+      "category": "coastal"
+    },
+    {
+      "id": "T4",
+      "name": "Bangkok",
+      "lat_deg": 13.75,
+      "lon_deg": 100.5,
+      "priority": 6.0,
+      "duration_s": 60.0,
+      "category": "urban"
+    },
+    {
+      "id": "T5",
+      "name": "Singapore",
+      "lat_deg": 1.35,
+      "lon_deg": 103.82,
+      "priority": 8.0,
+      "duration_s": 60.0,
+      "category": "coastal"
+    }
+  ],
+  "windows": [
+    {
+      "window_id": 1,
+      "satellite_id": "SAT-01",
+      "task_id": "T1",
+      "start_s": 0.0,
+      "end_s": 90.0,
+      "off_nadir_roll_deg": 0.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 2,
+      "satellite_id": "SAT-01",
+      "task_id": "T2",
+      "start_s": 20.0,
+      "end_s": 110.0,
+      "off_nadir_roll_deg": 10.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 3,
+      "satellite_id": "SAT-01",
+      "task_id": "T3",
+      "start_s": 0.0,
+      "end_s": 75.0,
+      "off_nadir_roll_deg": -5.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 4,
+      "satellite_id": "SAT-01",
+      "task_id": "T4",
+      "start_s": 75.0,
+      "end_s": 150.0,
+      "off_nadir_roll_deg": 5.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 5,
+      "satellite_id": "SAT-02",
+      "task_id": "T5",
+      "start_s": 0.0,
+      "end_s": 90.0,
+      "off_nadir_roll_deg": 0.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 6,
+      "satellite_id": "SAT-02",
+      "task_id": "T1",
+      "start_s": 10.0,
+      "end_s": 90.0,
+      "off_nadir_roll_deg": 8.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 7,
+      "satellite_id": "SAT-02",
+      "task_id": "T4",
+      "start_s": 60.0,
+      "end_s": 140.0,
+      "off_nadir_roll_deg": -8.0,
+      "off_nadir_pitch_deg": 0.0,
+      "orbit_number": 1
+    }
+  ]
+}

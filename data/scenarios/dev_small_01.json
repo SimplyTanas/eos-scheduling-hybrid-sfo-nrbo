@@ -1,0 +1,1481 @@
+{
+  "schema": "eos_sched_v1",
+  "scenario_id": "dev_small_01",
+  "split": "dev",
+  "scale": "small",
+  "epoch_iso": "2026-12-20T00:00:00Z",
+  "horizon_s": 43200.0,
+  "default_transition_s": 15.0,
+  "metadata": {
+    "generator": "kepler_j2_v1",
+    "seed": 1001,
+    "contention_mode": "tight_cluster",
+    "max_off_nadir_deg": 42.0,
+    "duration_range_s": [
+      25.0,
+      55.0
+    ],
+    "window_step_s": 10.0,
+    "difficulty": {
+      "n_satellites": 3.0,
+      "n_tasks": 50.0,
+      "n_windows": 94.0,
+      "avg_windows_per_task": 1.88,
+      "conflict_intensity": 0.8812,
+      "opportunity_density": 0.0977,
+      "demand_capacity_ratio": 0.0588,
+      "total_possible_profit": 268.0,
+      "tasks_with_zero_windows": 0.0
+    }
+  },
+  "satellites": [
+    {
+      "id": "SAT-01",
+      "name": "VNREDSat-A",
+      "maneuverability_type": "agile",
+      "slew_rate_deg_per_s": 1.46,
+      "stabilization_time_s": 6.0,
+      "max_off_nadir_deg": 42.0,
+      "swath_km": 40.0,
+      "color": "#38bdf8",
+      "orbit": {
+        "semi_major_axis_km": 6988.137,
+        "eccentricity": 0.000819,
+        "inclination_deg": 97.8,
+        "raan_deg": 45.901,
+        "arg_perigee_deg": 308.84,
+        "mean_anomaly_deg": 355.157
+      }
+    },
+    {
+      "id": "SAT-02",
+      "name": "ALOS-Sim",
+      "maneuverability_type": "agile",
+      "slew_rate_deg_per_s": 1.51,
+      "stabilization_time_s": 9.9,
+      "max_off_nadir_deg": 42.0,
+      "swath_km": 50.0,
+      "color": "#a78bfa",
+      "orbit": {
+        "semi_major_axis_km": 7020.137,
+        "eccentricity": 0.000759,
+        "inclination_deg": 97.95,
+        "raan_deg": 136.041,
+        "arg_perigee_deg": 64.888,
+        "mean_anomaly_deg": 17.986
+      }
+    },
+    {
+      "id": "SAT-03",
+      "name": "Sentinel-S1",
+      "maneuverability_type": "agile",
+      "slew_rate_deg_per_s": 1.69,
+      "stabilization_time_s": 9.6,
+      "max_off_nadir_deg": 42.0,
+      "swath_km": 60.0,
+      "color": "#34d399",
+      "orbit": {
+        "semi_major_axis_km": 7052.137,
+        "eccentricity": 0.001334,
+        "inclination_deg": 98.1,
+        "raan_deg": 47.121,
+        "arg_perigee_deg": 75.99,
+        "mean_anomaly_deg": 177.535
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "name": "Hanoi-001",
+      "lat_deg": 19.849,
+      "lon_deg": 103.436,
+      "priority": 7.0,
+      "duration_s": 28.3,
+      "category": "urban"
+    },
+    {
+      "id": "T002",
+      "name": "Global-002",
+      "lat_deg": -11.296,
+      "lon_deg": -59.836,
+      "priority": 4.0,
+      "duration_s": 54.3,
+      "category": "agriculture"
+    },
+    {
+      "id": "T003",
+      "name": "DaNang-003",
+      "lat_deg": 15.446,
+      "lon_deg": 106.707,
+      "priority": 4.0,
+      "duration_s": 28.7,
+      "category": "coastal"
+    },
+    {
+      "id": "T004",
+      "name": "Hanoi-004",
+      "lat_deg": 22.816,
+      "lon_deg": 113.276,
+      "priority": 3.0,
+      "duration_s": 49.8,
+      "category": "urban"
+    },
+    {
+      "id": "T005",
+      "name": "DaNang-005",
+      "lat_deg": 15.558,
+      "lon_deg": 109.922,
+      "priority": 4.0,
+      "duration_s": 48.6,
+      "category": "coastal"
+    },
+    {
+      "id": "T006",
+      "name": "DaNang-006",
+      "lat_deg": 21.603,
+      "lon_deg": 110.927,
+      "priority": 5.0,
+      "duration_s": 28.1,
+      "category": "coastal"
+    },
+    {
+      "id": "T007",
+      "name": "EastSea-007",
+      "lat_deg": 20.68,
+      "lon_deg": 109.666,
+      "priority": 10.0,
+      "duration_s": 47.3,
+      "category": "maritime"
+    },
+    {
+      "id": "T008",
+      "name": "HoChiMinh-008",
+      "lat_deg": 11.057,
+      "lon_deg": 105.322,
+      "priority": 4.0,
+      "duration_s": 41.6,
+      "category": "urban"
+    },
+    {
+      "id": "T009",
+      "name": "Global-010",
+      "lat_deg": 28.333,
+      "lon_deg": -108.359,
+      "priority": 5.0,
+      "duration_s": 28.8,
+      "category": "maritime"
+    },
+    {
+      "id": "T010",
+      "name": "EastSea-011",
+      "lat_deg": 15.227,
+      "lon_deg": 116.205,
+      "priority": 4.0,
+      "duration_s": 44.4,
+      "category": "maritime"
+    },
+    {
+      "id": "T011",
+      "name": "MekongDelta-012",
+      "lat_deg": 11.855,
+      "lon_deg": 105.303,
+      "priority": 5.0,
+      "duration_s": 37.7,
+      "category": "agriculture"
+    },
+    {
+      "id": "T012",
+      "name": "HoChiMinh-013",
+      "lat_deg": 16.089,
+      "lon_deg": 101.541,
+      "priority": 7.0,
+      "duration_s": 25.8,
+      "category": "urban"
+    },
+    {
+      "id": "T013",
+      "name": "Singapore-014",
+      "lat_deg": 1.895,
+      "lon_deg": 108.636,
+      "priority": 5.0,
+      "duration_s": 31.3,
+      "category": "urban"
+    },
+    {
+      "id": "T014",
+      "name": "Hanoi-015",
+      "lat_deg": 23.933,
+      "lon_deg": 108.669,
+      "priority": 8.0,
+      "duration_s": 28.4,
+      "category": "urban"
+    },
+    {
+      "id": "T015",
+      "name": "HoChiMinh-016",
+      "lat_deg": 19.525,
+      "lon_deg": 109.382,
+      "priority": 4.0,
+      "duration_s": 35.6,
+      "category": "urban"
+    },
+    {
+      "id": "T016",
+      "name": "DaNang-018",
+      "lat_deg": 16.132,
+      "lon_deg": 113.473,
+      "priority": 3.0,
+      "duration_s": 32.2,
+      "category": "coastal"
+    },
+    {
+      "id": "T017",
+      "name": "Hanoi-019",
+      "lat_deg": 16.281,
+      "lon_deg": 103.459,
+      "priority": 3.0,
+      "duration_s": 38.0,
+      "category": "urban"
+    },
+    {
+      "id": "T018",
+      "name": "MekongDelta-020",
+      "lat_deg": 8.106,
+      "lon_deg": 107.535,
+      "priority": 9.0,
+      "duration_s": 36.6,
+      "category": "agriculture"
+    },
+    {
+      "id": "T019",
+      "name": "Global-021",
+      "lat_deg": 20.581,
+      "lon_deg": 88.752,
+      "priority": 8.0,
+      "duration_s": 25.4,
+      "category": "agriculture"
+    },
+    {
+      "id": "T020",
+      "name": "DaNang-022",
+      "lat_deg": 10.409,
+      "lon_deg": 107.589,
+      "priority": 4.0,
+      "duration_s": 30.1,
+      "category": "coastal"
+    },
+    {
+      "id": "T021",
+      "name": "HoChiMinh-023",
+      "lat_deg": 13.097,
+      "lon_deg": 110.523,
+      "priority": 8.0,
+      "duration_s": 25.5,
+      "category": "urban"
+    },
+    {
+      "id": "T022",
+      "name": "EastSea-024",
+      "lat_deg": 10.675,
+      "lon_deg": 122.302,
+      "priority": 9.0,
+      "duration_s": 39.9,
+      "category": "maritime"
+    },
+    {
+      "id": "T023",
+      "name": "EastSea-025",
+      "lat_deg": 13.481,
+      "lon_deg": 110.754,
+      "priority": 7.0,
+      "duration_s": 34.5,
+      "category": "maritime"
+    },
+    {
+      "id": "T024",
+      "name": "Global-026",
+      "lat_deg": -10.416,
+      "lon_deg": -116.386,
+      "priority": 5.0,
+      "duration_s": 53.6,
+      "category": "maritime"
+    },
+    {
+      "id": "T025",
+      "name": "HoChiMinh-027",
+      "lat_deg": 7.779,
+      "lon_deg": 105.625,
+      "priority": 6.0,
+      "duration_s": 47.7,
+      "category": "urban"
+    },
+    {
+      "id": "T026",
+      "name": "HoChiMinh-028",
+      "lat_deg": 14.478,
+      "lon_deg": 100.661,
+      "priority": 6.0,
+      "duration_s": 30.1,
+      "category": "urban"
+    },
+    {
+      "id": "T027",
+      "name": "Hanoi-029",
+      "lat_deg": 15.412,
+      "lon_deg": 101.227,
+      "priority": 6.0,
+      "duration_s": 33.5,
+      "category": "urban"
+    },
+    {
+      "id": "T028",
+      "name": "MekongDelta-030",
+      "lat_deg": 11.23,
+      "lon_deg": 105.706,
+      "priority": 4.0,
+      "duration_s": 34.5,
+      "category": "agriculture"
+    },
+    {
+      "id": "T029",
+      "name": "Global-031",
+      "lat_deg": -33.715,
+      "lon_deg": 62.727,
+      "priority": 8.0,
+      "duration_s": 25.0,
+      "category": "agriculture"
+    },
+    {
+      "id": "T030",
+      "name": "DaNang-032",
+      "lat_deg": 17.064,
+      "lon_deg": 110.304,
+      "priority": 3.0,
+      "duration_s": 29.6,
+      "category": "coastal"
+    },
+    {
+      "id": "T031",
+      "name": "DaNang-033",
+      "lat_deg": 12.091,
+      "lon_deg": 103.535,
+      "priority": 4.0,
+      "duration_s": 26.5,
+      "category": "coastal"
+    },
+    {
+      "id": "T032",
+      "name": "EastSea-034",
+      "lat_deg": 8.861,
+      "lon_deg": 113.054,
+      "priority": 5.0,
+      "duration_s": 38.9,
+      "category": "maritime"
+    },
+    {
+      "id": "T033",
+      "name": "DaNang-036",
+      "lat_deg": 10.131,
+      "lon_deg": 110.103,
+      "priority": 9.0,
+      "duration_s": 54.5,
+      "category": "coastal"
+    },
+    {
+      "id": "T034",
+      "name": "DaNang-037",
+      "lat_deg": 21.824,
+      "lon_deg": 107.845,
+      "priority": 3.0,
+      "duration_s": 38.7,
+      "category": "coastal"
+    },
+    {
+      "id": "T035",
+      "name": "EastSea-038",
+      "lat_deg": 11.73,
+      "lon_deg": 118.75,
+      "priority": 4.0,
+      "duration_s": 26.0,
+      "category": "maritime"
+    },
+    {
+      "id": "T036",
+      "name": "DaNang-039",
+      "lat_deg": 12.539,
+      "lon_deg": 113.108,
+      "priority": 5.0,
+      "duration_s": 53.1,
+      "category": "coastal"
+    },
+    {
+      "id": "T037",
+      "name": "Tokyo-040",
+      "lat_deg": 35.314,
+      "lon_deg": 139.602,
+      "priority": 2.0,
+      "duration_s": 32.3,
+      "category": "urban"
+    },
+    {
+      "id": "T038",
+      "name": "HoChiMinh-041",
+      "lat_deg": 3.589,
+      "lon_deg": 108.225,
+      "priority": 5.0,
+      "duration_s": 30.2,
+      "category": "urban"
+    },
+    {
+      "id": "T039",
+      "name": "Global-042",
+      "lat_deg": 27.724,
+      "lon_deg": -27.591,
+      "priority": 3.0,
+      "duration_s": 46.1,
+      "category": "agriculture"
+    },
+    {
+      "id": "T040",
+      "name": "Singapore-043",
+      "lat_deg": 4.38,
+      "lon_deg": 100.099,
+      "priority": 5.0,
+      "duration_s": 45.0,
+      "category": "urban"
+    },
+    {
+      "id": "T041",
+      "name": "DaNang-044",
+      "lat_deg": 17.988,
+      "lon_deg": 111.778,
+      "priority": 6.0,
+      "duration_s": 42.1,
+      "category": "coastal"
+    },
+    {
+      "id": "T042",
+      "name": "HoChiMinh-045",
+      "lat_deg": 3.536,
+      "lon_deg": 109.938,
+      "priority": 4.0,
+      "duration_s": 39.8,
+      "category": "urban"
+    },
+    {
+      "id": "T043",
+      "name": "Singapore-046",
+      "lat_deg": 1.616,
+      "lon_deg": 101.582,
+      "priority": 8.0,
+      "duration_s": 50.3,
+      "category": "urban"
+    },
+    {
+      "id": "T044",
+      "name": "DaNang-047",
+      "lat_deg": 15.457,
+      "lon_deg": 112.181,
+      "priority": 4.0,
+      "duration_s": 30.7,
+      "category": "coastal"
+    },
+    {
+      "id": "T045",
+      "name": "Tokyo-048",
+      "lat_deg": 39.149,
+      "lon_deg": 141.024,
+      "priority": 2.0,
+      "duration_s": 49.4,
+      "category": "urban"
+    },
+    {
+      "id": "T046",
+      "name": "DaNang-049",
+      "lat_deg": 13.11,
+      "lon_deg": 103.37,
+      "priority": 3.0,
+      "duration_s": 54.8,
+      "category": "coastal"
+    },
+    {
+      "id": "T047",
+      "name": "DaNang-050",
+      "lat_deg": 19.126,
+      "lon_deg": 108.347,
+      "priority": 6.0,
+      "duration_s": 36.1,
+      "category": "coastal"
+    },
+    {
+      "id": "T048",
+      "name": "Hanoi-R1-2",
+      "lat_deg": 24.427,
+      "lon_deg": 108.173,
+      "priority": 6.0,
+      "duration_s": 33.1,
+      "category": "urban"
+    },
+    {
+      "id": "T049",
+      "name": "Tokyo-R2-1",
+      "lat_deg": 33.846,
+      "lon_deg": 142.619,
+      "priority": 10.0,
+      "duration_s": 54.3,
+      "category": "urban"
+    },
+    {
+      "id": "T050",
+      "name": "DaNang-R2-2",
+      "lat_deg": 17.859,
+      "lon_deg": 108.16,
+      "priority": 6.0,
+      "duration_s": 49.9,
+      "category": "coastal"
+    }
+  ],
+  "windows": [
+    {
+      "window_id": 1,
+      "satellite_id": "SAT-02",
+      "task_id": "T022",
+      "start_s": 4570.0,
+      "end_s": 4765.0,
+      "off_nadir_roll_deg": -48.65,
+      "off_nadir_pitch_deg": 1.68,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 2,
+      "satellite_id": "SAT-02",
+      "task_id": "T032",
+      "start_s": 4590.0,
+      "end_s": 4745.0,
+      "off_nadir_roll_deg": 21.36,
+      "off_nadir_pitch_deg": 2.06,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 3,
+      "satellite_id": "SAT-02",
+      "task_id": "T035",
+      "start_s": 4630.0,
+      "end_s": 4755.0,
+      "off_nadir_roll_deg": -32.96,
+      "off_nadir_pitch_deg": 0.18,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 4,
+      "satellite_id": "SAT-02",
+      "task_id": "T036",
+      "start_s": 4640.0,
+      "end_s": 4805.0,
+      "off_nadir_roll_deg": 14.0,
+      "off_nadir_pitch_deg": 0.57,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 5,
+      "satellite_id": "SAT-02",
+      "task_id": "T033",
+      "start_s": 4660.0,
+      "end_s": 4735.0,
+      "off_nadir_roll_deg": 39.08,
+      "off_nadir_pitch_deg": 2.01,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 6,
+      "satellite_id": "SAT-02",
+      "task_id": "T010",
+      "start_s": 4680.0,
+      "end_s": 4835.0,
+      "off_nadir_roll_deg": -19.61,
+      "off_nadir_pitch_deg": 2.05,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 7,
+      "satellite_id": "SAT-02",
+      "task_id": "T021",
+      "start_s": 4680.0,
+      "end_s": 4805.0,
+      "off_nadir_roll_deg": 32.77,
+      "off_nadir_pitch_deg": -0.96,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 8,
+      "satellite_id": "SAT-02",
+      "task_id": "T023",
+      "start_s": 4680.0,
+      "end_s": 4815.0,
+      "off_nadir_roll_deg": 30.7,
+      "off_nadir_pitch_deg": 2.22,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 9,
+      "satellite_id": "SAT-02",
+      "task_id": "T028",
+      "start_s": 4680.0,
+      "end_s": 4775.0,
+      "off_nadir_roll_deg": 53.78,
+      "off_nadir_pitch_deg": 3.61,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 10,
+      "satellite_id": "SAT-02",
+      "task_id": "T016",
+      "start_s": 4690.0,
+      "end_s": 4865.0,
+      "off_nadir_roll_deg": 3.35,
+      "off_nadir_pitch_deg": 3.82,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 11,
+      "satellite_id": "SAT-02",
+      "task_id": "T044",
+      "start_s": 4690.0,
+      "end_s": 4855.0,
+      "off_nadir_roll_deg": 16.38,
+      "off_nadir_pitch_deg": -0.13,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 12,
+      "satellite_id": "SAT-02",
+      "task_id": "T011",
+      "start_s": 4710.0,
+      "end_s": 4775.0,
+      "off_nadir_roll_deg": 54.34,
+      "off_nadir_pitch_deg": -1.15,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 13,
+      "satellite_id": "SAT-02",
+      "task_id": "T005",
+      "start_s": 4720.0,
+      "end_s": 4845.0,
+      "off_nadir_roll_deg": 32.9,
+      "off_nadir_pitch_deg": -0.58,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 14,
+      "satellite_id": "SAT-02",
+      "task_id": "T041",
+      "start_s": 4730.0,
+      "end_s": 4895.0,
+      "off_nadir_roll_deg": 14.85,
+      "off_nadir_pitch_deg": 0.5,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 15,
+      "satellite_id": "SAT-02",
+      "task_id": "T030",
+      "start_s": 4740.0,
+      "end_s": 4875.0,
+      "off_nadir_roll_deg": 28.04,
+      "off_nadir_pitch_deg": 0.8,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 16,
+      "satellite_id": "SAT-02",
+      "task_id": "T015",
+      "start_s": 4780.0,
+      "end_s": 4915.0,
+      "off_nadir_roll_deg": 30.19,
+      "off_nadir_pitch_deg": 1.82,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 17,
+      "satellite_id": "SAT-02",
+      "task_id": "T006",
+      "start_s": 4790.0,
+      "end_s": 4955.0,
+      "off_nadir_roll_deg": 14.8,
+      "off_nadir_pitch_deg": 0.16,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 18,
+      "satellite_id": "SAT-02",
+      "task_id": "T007",
+      "start_s": 4790.0,
+      "end_s": 4935.0,
+      "off_nadir_roll_deg": 26.32,
+      "off_nadir_pitch_deg": 0.03,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 19,
+      "satellite_id": "SAT-02",
+      "task_id": "T050",
+      "start_s": 4790.0,
+      "end_s": 4855.0,
+      "off_nadir_roll_deg": 39.52,
+      "off_nadir_pitch_deg": 0.76,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 20,
+      "satellite_id": "SAT-02",
+      "task_id": "T004",
+      "start_s": 4800.0,
+      "end_s": 4965.0,
+      "off_nadir_roll_deg": -8.55,
+      "off_nadir_pitch_deg": 1.18,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 21,
+      "satellite_id": "SAT-02",
+      "task_id": "T047",
+      "start_s": 4800.0,
+      "end_s": 4885.0,
+      "off_nadir_roll_deg": 36.9,
+      "off_nadir_pitch_deg": 0.23,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 22,
+      "satellite_id": "SAT-02",
+      "task_id": "T001",
+      "start_s": 4820.0,
+      "end_s": 4925.0,
+      "off_nadir_roll_deg": 53.69,
+      "off_nadir_pitch_deg": 0.13,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 23,
+      "satellite_id": "SAT-02",
+      "task_id": "T034",
+      "start_s": 4840.0,
+      "end_s": 4935.0,
+      "off_nadir_roll_deg": 35.83,
+      "off_nadir_pitch_deg": 2.58,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 24,
+      "satellite_id": "SAT-02",
+      "task_id": "T014",
+      "start_s": 4850.0,
+      "end_s": 4985.0,
+      "off_nadir_roll_deg": 27.45,
+      "off_nadir_pitch_deg": 2.62,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 25,
+      "satellite_id": "SAT-02",
+      "task_id": "T048",
+      "start_s": 4860.0,
+      "end_s": 4995.0,
+      "off_nadir_roll_deg": 29.82,
+      "off_nadir_pitch_deg": 2.25,
+      "orbit_number": 1
+    },
+    {
+      "window_id": 26,
+      "satellite_id": "SAT-02",
+      "task_id": "T043",
+      "start_s": 10320.0,
+      "end_s": 10415.0,
+      "off_nadir_roll_deg": -53.97,
+      "off_nadir_pitch_deg": 2.33,
+      "orbit_number": 2
+    },
+    {
+      "window_id": 27,
+      "satellite_id": "SAT-02",
+      "task_id": "T040",
+      "start_s": 10340.0,
+      "end_s": 10495.0,
+      "off_nadir_roll_deg": -51.62,
+      "off_nadir_pitch_deg": 1.72,
+      "orbit_number": 2
+    },
+    {
+      "window_id": 28,
+      "satellite_id": "SAT-02",
+      "task_id": "T019",
+      "start_s": 10620.0,
+      "end_s": 10795.0,
+      "off_nadir_roll_deg": -2.95,
+      "off_nadir_pitch_deg": 2.69,
+      "orbit_number": 2
+    },
+    {
+      "window_id": 29,
+      "satellite_id": "SAT-01",
+      "task_id": "T039",
+      "start_s": 18730.0,
+      "end_s": 18855.0,
+      "off_nadir_roll_deg": -52.47,
+      "off_nadir_pitch_deg": -2.78,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 30,
+      "satellite_id": "SAT-02",
+      "task_id": "T024",
+      "start_s": 19270.0,
+      "end_s": 19325.0,
+      "off_nadir_roll_deg": 54.56,
+      "off_nadir_pitch_deg": 1.51,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 31,
+      "satellite_id": "SAT-01",
+      "task_id": "T045",
+      "start_s": 20590.0,
+      "end_s": 20695.0,
+      "off_nadir_roll_deg": -35.55,
+      "off_nadir_pitch_deg": -0.5,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 32,
+      "satellite_id": "SAT-01",
+      "task_id": "T049",
+      "start_s": 20650.0,
+      "end_s": 20795.0,
+      "off_nadir_roll_deg": -18.18,
+      "off_nadir_pitch_deg": -0.41,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 33,
+      "satellite_id": "SAT-01",
+      "task_id": "T037",
+      "start_s": 20670.0,
+      "end_s": 20745.0,
+      "off_nadir_roll_deg": -38.43,
+      "off_nadir_pitch_deg": 2.07,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 34,
+      "satellite_id": "SAT-03",
+      "task_id": "T045",
+      "start_s": 21660.0,
+      "end_s": 21825.0,
+      "off_nadir_roll_deg": -15.36,
+      "off_nadir_pitch_deg": -0.31,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 35,
+      "satellite_id": "SAT-03",
+      "task_id": "T037",
+      "start_s": 21720.0,
+      "end_s": 21895.0,
+      "off_nadir_roll_deg": -18.1,
+      "off_nadir_pitch_deg": 2.43,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 36,
+      "satellite_id": "SAT-03",
+      "task_id": "T049",
+      "start_s": 21730.0,
+      "end_s": 21905.0,
+      "off_nadir_roll_deg": 7.21,
+      "off_nadir_pitch_deg": 5.06,
+      "orbit_number": 4
+    },
+    {
+      "window_id": 37,
+      "satellite_id": "SAT-03",
+      "task_id": "T002",
+      "start_s": 25090.0,
+      "end_s": 25235.0,
+      "off_nadir_roll_deg": 30.61,
+      "off_nadir_pitch_deg": 0.64,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 38,
+      "satellite_id": "SAT-01",
+      "task_id": "T004",
+      "start_s": 26680.0,
+      "end_s": 26775.0,
+      "off_nadir_roll_deg": -36.39,
+      "off_nadir_pitch_deg": 2.7,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 39,
+      "satellite_id": "SAT-01",
+      "task_id": "T010",
+      "start_s": 26760.0,
+      "end_s": 26915.0,
+      "off_nadir_roll_deg": -0.18,
+      "off_nadir_pitch_deg": 3.41,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 40,
+      "satellite_id": "SAT-01",
+      "task_id": "T016",
+      "start_s": 26760.0,
+      "end_s": 26895.0,
+      "off_nadir_roll_deg": -26.38,
+      "off_nadir_pitch_deg": 5.96,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 41,
+      "satellite_id": "SAT-01",
+      "task_id": "T041",
+      "start_s": 26770.0,
+      "end_s": 26835.0,
+      "off_nadir_roll_deg": -39.46,
+      "off_nadir_pitch_deg": 3.02,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 42,
+      "satellite_id": "SAT-01",
+      "task_id": "T044",
+      "start_s": 26790.0,
+      "end_s": 26895.0,
+      "off_nadir_roll_deg": -34.37,
+      "off_nadir_pitch_deg": 2.37,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 43,
+      "satellite_id": "SAT-01",
+      "task_id": "T022",
+      "start_s": 26800.0,
+      "end_s": 26975.0,
+      "off_nadir_roll_deg": 48.74,
+      "off_nadir_pitch_deg": 3.56,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 44,
+      "satellite_id": "SAT-01",
+      "task_id": "T035",
+      "start_s": 26820.0,
+      "end_s": 26945.0,
+      "off_nadir_roll_deg": 29.19,
+      "off_nadir_pitch_deg": 1.08,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 45,
+      "satellite_id": "SAT-01",
+      "task_id": "T036",
+      "start_s": 26820.0,
+      "end_s": 26965.0,
+      "off_nadir_roll_deg": -23.57,
+      "off_nadir_pitch_deg": -1.92,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 46,
+      "satellite_id": "SAT-01",
+      "task_id": "T023",
+      "start_s": 26860.0,
+      "end_s": 26905.0,
+      "off_nadir_roll_deg": -40.3,
+      "off_nadir_pitch_deg": -0.56,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 47,
+      "satellite_id": "SAT-01",
+      "task_id": "T021",
+      "start_s": 26870.0,
+      "end_s": 26905.0,
+      "off_nadir_roll_deg": -41.09,
+      "off_nadir_pitch_deg": 3.62,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 48,
+      "satellite_id": "SAT-01",
+      "task_id": "T032",
+      "start_s": 26870.0,
+      "end_s": 27025.0,
+      "off_nadir_roll_deg": -17.65,
+      "off_nadir_pitch_deg": 3.2,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 49,
+      "satellite_id": "SAT-01",
+      "task_id": "T033",
+      "start_s": 26910.0,
+      "end_s": 26965.0,
+      "off_nadir_roll_deg": -40.33,
+      "off_nadir_pitch_deg": 2.47,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 50,
+      "satellite_id": "SAT-01",
+      "task_id": "T042",
+      "start_s": 26990.0,
+      "end_s": 27095.0,
+      "off_nadir_roll_deg": -33.65,
+      "off_nadir_pitch_deg": -1.01,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 51,
+      "satellite_id": "SAT-01",
+      "task_id": "T013",
+      "start_s": 27040.0,
+      "end_s": 27105.0,
+      "off_nadir_roll_deg": -39.47,
+      "off_nadir_pitch_deg": -1.04,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 52,
+      "satellite_id": "SAT-03",
+      "task_id": "T004",
+      "start_s": 27820.0,
+      "end_s": 27995.0,
+      "off_nadir_roll_deg": -8.65,
+      "off_nadir_pitch_deg": 2.9,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 53,
+      "satellite_id": "SAT-03",
+      "task_id": "T006",
+      "start_s": 27860.0,
+      "end_s": 28015.0,
+      "off_nadir_roll_deg": -24.66,
+      "off_nadir_pitch_deg": 0.76,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 54,
+      "satellite_id": "SAT-03",
+      "task_id": "T014",
+      "start_s": 27870.0,
+      "end_s": 27935.0,
+      "off_nadir_roll_deg": -40.01,
+      "off_nadir_pitch_deg": 0.15,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 55,
+      "satellite_id": "SAT-03",
+      "task_id": "T007",
+      "start_s": 27890.0,
+      "end_s": 28015.0,
+      "off_nadir_roll_deg": -31.51,
+      "off_nadir_pitch_deg": -0.17,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 56,
+      "satellite_id": "SAT-03",
+      "task_id": "T041",
+      "start_s": 27900.0,
+      "end_s": 28075.0,
+      "off_nadir_roll_deg": -12.13,
+      "off_nadir_pitch_deg": 3.61,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 57,
+      "satellite_id": "SAT-03",
+      "task_id": "T015",
+      "start_s": 27910.0,
+      "end_s": 28035.0,
+      "off_nadir_roll_deg": -31.79,
+      "off_nadir_pitch_deg": -0.59,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 58,
+      "satellite_id": "SAT-03",
+      "task_id": "T016",
+      "start_s": 27920.0,
+      "end_s": 28105.0,
+      "off_nadir_roll_deg": 6.29,
+      "off_nadir_pitch_deg": 0.08,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 59,
+      "satellite_id": "SAT-03",
+      "task_id": "T001",
+      "start_s": 27930.0,
+      "end_s": 28035.0,
+      "off_nadir_roll_deg": -53.92,
+      "off_nadir_pitch_deg": -0.22,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 60,
+      "satellite_id": "SAT-03",
+      "task_id": "T030",
+      "start_s": 27930.0,
+      "end_s": 28085.0,
+      "off_nadir_roll_deg": -22.23,
+      "off_nadir_pitch_deg": 3.16,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 61,
+      "satellite_id": "SAT-03",
+      "task_id": "T047",
+      "start_s": 27930.0,
+      "end_s": 28035.0,
+      "off_nadir_roll_deg": -37.03,
+      "off_nadir_pitch_deg": -0.94,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 62,
+      "satellite_id": "SAT-03",
+      "task_id": "T044",
+      "start_s": 27940.0,
+      "end_s": 28115.0,
+      "off_nadir_roll_deg": -3.84,
+      "off_nadir_pitch_deg": 2.95,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 63,
+      "satellite_id": "SAT-03",
+      "task_id": "T005",
+      "start_s": 27950.0,
+      "end_s": 28115.0,
+      "off_nadir_roll_deg": -22.71,
+      "off_nadir_pitch_deg": 0.35,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 64,
+      "satellite_id": "SAT-03",
+      "task_id": "T010",
+      "start_s": 27950.0,
+      "end_s": 28085.0,
+      "off_nadir_roll_deg": 29.13,
+      "off_nadir_pitch_deg": 2.92,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 65,
+      "satellite_id": "SAT-03",
+      "task_id": "T050",
+      "start_s": 27950.0,
+      "end_s": 28055.0,
+      "off_nadir_roll_deg": -36.69,
+      "off_nadir_pitch_deg": -0.48,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 66,
+      "satellite_id": "SAT-03",
+      "task_id": "T017",
+      "start_s": 27970.0,
+      "end_s": 28115.0,
+      "off_nadir_roll_deg": -52.49,
+      "off_nadir_pitch_deg": -1.25,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 67,
+      "satellite_id": "SAT-03",
+      "task_id": "T011",
+      "start_s": 27980.0,
+      "end_s": 28225.0,
+      "off_nadir_roll_deg": -44.27,
+      "off_nadir_pitch_deg": 2.07,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 68,
+      "satellite_id": "SAT-03",
+      "task_id": "T021",
+      "start_s": 27980.0,
+      "end_s": 28155.0,
+      "off_nadir_roll_deg": -13.81,
+      "off_nadir_pitch_deg": 4.54,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 69,
+      "satellite_id": "SAT-03",
+      "task_id": "T023",
+      "start_s": 27980.0,
+      "end_s": 28155.0,
+      "off_nadir_roll_deg": -12.55,
+      "off_nadir_pitch_deg": 0.57,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 70,
+      "satellite_id": "SAT-03",
+      "task_id": "T036",
+      "start_s": 27980.0,
+      "end_s": 28155.0,
+      "off_nadir_roll_deg": 10.15,
+      "off_nadir_pitch_deg": 4.76,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 71,
+      "satellite_id": "SAT-03",
+      "task_id": "T008",
+      "start_s": 27990.0,
+      "end_s": 28245.0,
+      "off_nadir_roll_deg": -43.56,
+      "off_nadir_pitch_deg": 3.58,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 72,
+      "satellite_id": "SAT-03",
+      "task_id": "T028",
+      "start_s": 27990.0,
+      "end_s": 28245.0,
+      "off_nadir_roll_deg": -42.1,
+      "off_nadir_pitch_deg": 1.43,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 73,
+      "satellite_id": "SAT-03",
+      "task_id": "T031",
+      "start_s": 28010.0,
+      "end_s": 28205.0,
+      "off_nadir_roll_deg": -50.29,
+      "off_nadir_pitch_deg": 2.74,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 74,
+      "satellite_id": "SAT-03",
+      "task_id": "T046",
+      "start_s": 28010.0,
+      "end_s": 28175.0,
+      "off_nadir_roll_deg": -51.26,
+      "off_nadir_pitch_deg": -0.41,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 75,
+      "satellite_id": "SAT-03",
+      "task_id": "T003",
+      "start_s": 28030.0,
+      "end_s": 28065.0,
+      "off_nadir_roll_deg": -41.36,
+      "off_nadir_pitch_deg": 1.12,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 76,
+      "satellite_id": "SAT-03",
+      "task_id": "T033",
+      "start_s": 28030.0,
+      "end_s": 28205.0,
+      "off_nadir_roll_deg": -12.02,
+      "off_nadir_pitch_deg": 3.63,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 77,
+      "satellite_id": "SAT-03",
+      "task_id": "T032",
+      "start_s": 28040.0,
+      "end_s": 28215.0,
+      "off_nadir_roll_deg": 16.61,
+      "off_nadir_pitch_deg": 3.79,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 78,
+      "satellite_id": "SAT-03",
+      "task_id": "T020",
+      "start_s": 28060.0,
+      "end_s": 28185.0,
+      "off_nadir_roll_deg": -31.36,
+      "off_nadir_pitch_deg": -0.07,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 79,
+      "satellite_id": "SAT-03",
+      "task_id": "T018",
+      "start_s": 28090.0,
+      "end_s": 28235.0,
+      "off_nadir_roll_deg": -28.64,
+      "off_nadir_pitch_deg": -1.88,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 80,
+      "satellite_id": "SAT-03",
+      "task_id": "T025",
+      "start_s": 28130.0,
+      "end_s": 28205.0,
+      "off_nadir_roll_deg": -39.27,
+      "off_nadir_pitch_deg": 4.47,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 81,
+      "satellite_id": "SAT-03",
+      "task_id": "T042",
+      "start_s": 28130.0,
+      "end_s": 28315.0,
+      "off_nadir_roll_deg": -0.92,
+      "off_nadir_pitch_deg": 0.79,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 82,
+      "satellite_id": "SAT-03",
+      "task_id": "T038",
+      "start_s": 28140.0,
+      "end_s": 28315.0,
+      "off_nadir_roll_deg": -16.28,
+      "off_nadir_pitch_deg": 3.6,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 83,
+      "satellite_id": "SAT-03",
+      "task_id": "T013",
+      "start_s": 28170.0,
+      "end_s": 28345.0,
+      "off_nadir_roll_deg": -9.62,
+      "off_nadir_pitch_deg": 1.0,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 84,
+      "satellite_id": "SAT-03",
+      "task_id": "T043",
+      "start_s": 28190.0,
+      "end_s": 28375.0,
+      "off_nadir_roll_deg": -49.87,
+      "off_nadir_pitch_deg": -0.16,
+      "orbit_number": 5
+    },
+    {
+      "window_id": 85,
+      "satellite_id": "SAT-01",
+      "task_id": "T019",
+      "start_s": 32530.0,
+      "end_s": 32625.0,
+      "off_nadir_roll_deg": -35.52,
+      "off_nadir_pitch_deg": 4.86,
+      "orbit_number": 6
+    },
+    {
+      "window_id": 86,
+      "satellite_id": "SAT-01",
+      "task_id": "T012",
+      "start_s": 32590.0,
+      "end_s": 32635.0,
+      "off_nadir_roll_deg": 54.67,
+      "off_nadir_pitch_deg": -2.42,
+      "orbit_number": 6
+    },
+    {
+      "window_id": 87,
+      "satellite_id": "SAT-01",
+      "task_id": "T026",
+      "start_s": 32590.0,
+      "end_s": 32685.0,
+      "off_nadir_roll_deg": 53.6,
+      "off_nadir_pitch_deg": 2.48,
+      "orbit_number": 6
+    },
+    {
+      "window_id": 88,
+      "satellite_id": "SAT-01",
+      "task_id": "T027",
+      "start_s": 32590.0,
+      "end_s": 32655.0,
+      "off_nadir_roll_deg": 54.37,
+      "off_nadir_pitch_deg": -1.42,
+      "orbit_number": 6
+    },
+    {
+      "window_id": 89,
+      "satellite_id": "SAT-03",
+      "task_id": "T019",
+      "start_s": 33750.0,
+      "end_s": 33925.0,
+      "off_nadir_roll_deg": -3.89,
+      "off_nadir_pitch_deg": 4.38,
+      "orbit_number": 6
+    },
+    {
+      "window_id": 90,
+      "satellite_id": "SAT-01",
+      "task_id": "T009",
+      "start_s": 36190.0,
+      "end_s": 36345.0,
+      "off_nadir_roll_deg": -9.81,
+      "off_nadir_pitch_deg": 4.2,
+      "orbit_number": 7
+    },
+    {
+      "window_id": 91,
+      "satellite_id": "SAT-03",
+      "task_id": "T009",
+      "start_s": 37540.0,
+      "end_s": 37635.0,
+      "off_nadir_roll_deg": -37.82,
+      "off_nadir_pitch_deg": 1.88,
+      "orbit_number": 7
+    },
+    {
+      "window_id": 92,
+      "satellite_id": "SAT-01",
+      "task_id": "T029",
+      "start_s": 39220.0,
+      "end_s": 39295.0,
+      "off_nadir_roll_deg": 39.31,
+      "off_nadir_pitch_deg": 3.04,
+      "orbit_number": 7
+    },
+    {
+      "window_id": 93,
+      "satellite_id": "SAT-02",
+      "task_id": "T039",
+      "start_s": 39990.0,
+      "end_s": 40195.0,
+      "off_nadir_roll_deg": -47.51,
+      "off_nadir_pitch_deg": -0.79,
+      "orbit_number": 7
+    },
+    {
+      "window_id": 94,
+      "satellite_id": "SAT-02",
+      "task_id": "T049",
+      "start_s": 41970.0,
+      "end_s": 42105.0,
+      "off_nadir_roll_deg": -27.25,
+      "off_nadir_pitch_deg": 1.71,
+      "orbit_number": 8
+    }
+  ]
+}
