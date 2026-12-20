@@ -1,0 +1,7 @@
+instance,sfo_median,nrbo_median,best_single_component,best_single_median,hybrid_median,abs_gain,gain_ab_pct,rt_ratio_vs_best_single
+dev_large_01,906.0,904.5,sfo,906.0,914.0,8.0,0.883,0.904
+dev_large_02,2134.5,2140.0,nrbo,2140.0,2145.0,5.0,0.234,2.647
+dev_medium_01,469.0,467.0,sfo,469.0,473.0,4.0,0.853,1.359
+dev_medium_02,1023.5,1034.0,nrbo,1034.0,1036.5,2.5,0.242,1.354
+dev_small_01,199.5,201.5,nrbo,201.5,202.0,0.5,0.248,5.593
+dev_small_02,311.0,312.5,nrbo,312.5,314.0,1.5,0.48,0.673

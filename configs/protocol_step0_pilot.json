@@ -1,0 +1,78 @@
+{
+  "protocol_version": "STEP0_PILOT_v1",
+  "description": "Pre-registered 10-seed pilot screening on the 6 dev instances (equal FE budget, equal 4-config dev tuning effort).",
+  "scenarios_dir": "data/scenarios",
+  "instance_ids": [
+    "dev_small_01",
+    "dev_small_02",
+    "dev_medium_01",
+    "dev_medium_02",
+    "dev_large_01",
+    "dev_large_02"
+  ],
+  "algorithms": [
+    "greedy",
+    "ga",
+    "sfo",
+    "nrbo",
+    "sfo_nrbo",
+    "sfo_rand_ctrl",
+    "sfo_nrbo_notao",
+    "sfo_nrbo_nonrsr"
+  ],
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "max_fe": 1500,
+  "convergence_grid_points": 41,
+  "hyperparams": {
+    "ga": {
+      "pop_size": 30,
+      "crossover_rate": 0.85,
+      "mutation_sigma": 0.12,
+      "blx_alpha": 0.2
+    },
+    "sfo": {
+      "n_sailfish": 8,
+      "n_sardines": 22,
+      "attack_a": 4.0,
+      "ap_scale_to_bounds": true
+    },
+    "nrbo": {
+      "pop_size": 20,
+      "tao_df": 0.4
+    },
+    "sfo_nrbo": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "tao_df": 0.6
+    },
+    "sfo_rand_ctrl": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "rand_ctrl_sigma": 0.12
+    },
+    "sfo_nrbo_notao": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1
+    },
+    "sfo_nrbo_nonrsr": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1
+    }
+  }
+}

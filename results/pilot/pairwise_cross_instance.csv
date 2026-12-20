@@ -1,0 +1,8 @@
+focal,comparator,n_instances,wins,ties,losses,median_gain_pct,mean_gain_pct,median_abs_diff,median_runtime_ratio,wilcoxon_stat,p_raw,a12,cliffs_delta,p_holm
+sfo_nrbo,ga,6,0,1,5,-1.905,-1.732,-9.5,1.135,0.0,0.0625,0.4306,-0.1389,0.3125
+sfo_nrbo,greedy,6,4,0,2,3.356,1.637,11.0,2099.707,9.5,0.90625,0.5278,0.0556,1.0
+sfo_nrbo,nrbo,6,6,0,0,0.364,0.59,3.75,1.056,0.0,0.03125,0.5833,0.1667,0.21875
+sfo_nrbo,sfo,6,6,0,0,0.924,0.953,6.0,1.357,0.0,0.03125,0.5833,0.1667,0.21875
+sfo_nrbo,sfo_nrbo_nonrsr,6,3,0,3,0.415,0.589,1.75,1.102,6.0,0.40625,0.5,0.0,1.0
+sfo_nrbo,sfo_nrbo_notao,6,5,0,1,0.379,0.175,2.75,1.008,4.0,0.21875,0.5556,0.1111,0.875
+sfo_nrbo,sfo_rand_ctrl,6,3,0,3,-0.152,-0.204,-1.5,1.024,10.0,1.0,0.5,0.0,1.0

@@ -1,0 +1,43 @@
+{
+  "ga": {
+    "config": {
+      "pop_size": 30,
+      "crossover_rate": 0.85,
+      "mutation_sigma": 0.12,
+      "blx_alpha": 0.2
+    },
+    "median_profit": 485.0,
+    "mean_profit": 538.0
+  },
+  "sfo": {
+    "config": {
+      "n_sailfish": 8,
+      "n_sardines": 22,
+      "attack_a": 4.0,
+      "ap_scale_to_bounds": true
+    },
+    "median_profit": 468.0,
+    "mean_profit": 523.2222
+  },
+  "nrbo": {
+    "config": {
+      "pop_size": 20,
+      "tao_df": 0.4
+    },
+    "median_profit": 477.0,
+    "mean_profit": 526.7778
+  },
+  "sfo_nrbo": {
+    "config": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "tao_df": 0.6
+    },
+    "median_profit": 478.0,
+    "mean_profit": 526.0
+  }
+}

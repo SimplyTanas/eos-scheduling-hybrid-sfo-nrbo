@@ -1,0 +1,82 @@
+{
+  "protocol_version": "CONFIRM_v1",
+  "description": "Locked 30-seed confirmation protocol on the 6 held-out test instances (disjoint seeds 100..129, equal FE budget).",
+  "scenarios_dir": "data/scenarios",
+  "instance_ids": [
+    "test_small_01",
+    "test_small_02",
+    "test_medium_01",
+    "test_medium_02",
+    "test_large_01",
+    "test_large_02"
+  ],
+  "algorithms": [
+    "greedy",
+    "ga",
+    "sfo",
+    "nrbo",
+    "sfo_nrbo",
+    "sfo_rand_ctrl",
+    "sfo_nrbo_notao",
+    "sfo_nrbo_nonrsr"
+  ],
+  "seeds": [
+    100, 101, 102, 103, 104, 105, 106, 107, 108, 109,
+    110, 111, 112, 113, 114, 115, 116, 117, 118, 119,
+    120, 121, 122, 123, 124, 125, 126, 127, 128, 129
+  ],
+  "max_fe": 1500,
+  "convergence_grid_points": 41,
+  "hyperparams": {
+    "ga": {
+      "pop_size": 30,
+      "crossover_rate": 0.85,
+      "mutation_sigma": 0.12,
+      "blx_alpha": 0.2
+    },
+    "sfo": {
+      "n_sailfish": 8,
+      "n_sardines": 22,
+      "attack_a": 4.0,
+      "ap_scale_to_bounds": true
+    },
+    "nrbo": {
+      "pop_size": 20,
+      "tao_df": 0.4
+    },
+    "sfo_nrbo": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "tao_df": 0.6
+    },
+    "sfo_rand_ctrl": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "rand_ctrl_sigma": 0.12
+    },
+    "sfo_nrbo_notao": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1
+    },
+    "sfo_nrbo_nonrsr": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1
+    }
+  }
+}

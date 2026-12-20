@@ -1,0 +1,102 @@
+{
+  "protocol_version": "STEP0_PILOT_v1",
+  "protocol_file": "protocol_step0_pilot.json",
+  "timestamp_utc": "2026-12-20T09:43:12.385182Z",
+  "code_commit": "048d163",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "numpy": "2.2.6",
+    "scipy": "1.17.1"
+  },
+  "instance_ids": [
+    "dev_small_01",
+    "dev_small_02",
+    "dev_medium_01",
+    "dev_medium_02",
+    "dev_large_01",
+    "dev_large_02"
+  ],
+  "algorithms": [
+    "greedy",
+    "ga",
+    "sfo",
+    "nrbo",
+    "sfo_nrbo",
+    "sfo_rand_ctrl",
+    "sfo_nrbo_notao",
+    "sfo_nrbo_nonrsr"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_fe": 1500,
+  "hyperparams": {
+    "ga": {
+      "pop_size": 30,
+      "crossover_rate": 0.85,
+      "mutation_sigma": 0.12,
+      "blx_alpha": 0.2
+    },
+    "sfo": {
+      "n_sailfish": 8,
+      "n_sardines": 22,
+      "attack_a": 4.0,
+      "ap_scale_to_bounds": true
+    },
+    "nrbo": {
+      "pop_size": 20,
+      "tao_df": 0.4
+    },
+    "sfo_nrbo": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "tao_df": 0.6
+    },
+    "sfo_rand_ctrl": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1,
+      "rand_ctrl_sigma": 0.12
+    },
+    "sfo_nrbo_notao": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1
+    },
+    "sfo_nrbo_nonrsr": {
+      "n_sailfish": 6,
+      "n_sardines": 18,
+      "elite_size": 4,
+      "nrbo_interval": 2,
+      "nrbo_steps": 3,
+      "stagnation_limit": 1
+    }
+  },
+  "total_runs": 426,
+  "errors": 0,
+  "infeasible_runs": 0,
+  "wall_time_s": 261.811,
+  "workers": 10
+}
